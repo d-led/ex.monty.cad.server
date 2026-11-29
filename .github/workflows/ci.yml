@@ -35,7 +35,7 @@ jobs:
       # The three engines are Rust: `ex_quiddity`, `ex_cadmpeg` and Monty's own
       # NIF each compile a cdylib when the dependency is built.
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           # `priv/native` travels with the build tree: the compiled `.so` files
           # are gitignored, so a restored `_build` without them makes Mix believe
@@ -83,7 +83,7 @@ jobs:
           elixir-version: ${{ env.ELIXIR_VERSION }}
           otp-version: ${{ env.OTP_VERSION }}
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             deps
@@ -102,7 +102,7 @@ jobs:
           elixir-version: ${{ env.ELIXIR_VERSION }}
           otp-version: ${{ env.OTP_VERSION }}
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             deps
@@ -111,7 +111,7 @@ jobs:
           key: ${{ runner.os }}-otp${{ env.OTP_VERSION }}-${{ hashFiles('mix.lock') }}
       # The PLTs live under `_build`, not `priv`: `priv/plts` named them where a
       # release copies files from, and a tagged archive then carried them.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: _build/plts
           key: ${{ runner.os }}-otp${{ env.OTP_VERSION }}-plt-${{ hashFiles('mix.lock') }}
